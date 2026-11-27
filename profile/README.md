@@ -2,6 +2,8 @@
 
 **Secure Post-Quantum-Safe Email Platform That Heals and Scales Itself.**
 
+**Built on [Sentin8](https://sentin8.dev), which is [OpenID Certified](https://sentin8.dev/certification)** - the platform underneath this vertical is certified by the OpenID Foundation across OpenID Connect, FAPI 1.0/2.0, CIBA, OpenID4VP and OpenID4VCI (HAIP).
+
 Email8 is the email vertical of the Sentin8 platform - a complete mail infrastructure: SMTP/IMAP/POP3/SIEVE protocols, message storage, access control, and webmail. Every new Sentin8:Auth user with an email address automatically gets a mail account with INBOX/Trash/Junk/Drafts/Sent/Archive mailboxes provisioned within seconds of sign-up.
 
 ## Infrastructure independence
