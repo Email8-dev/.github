@@ -54,7 +54,7 @@ match your operational needs.
 |---|---|
 | `email8-webmail` | Web-based email client |
 | `email8-access` | API access layer for mobile/third-party clients |
-| `email8-admin` | Vertical admin console (RFW) |
+| `email8-admin` | Vertical admin console (SDUI) |
 
 ## Platform Dependencies
 
