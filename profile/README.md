@@ -43,18 +43,25 @@ match your operational needs.
 
 | Service | Domain | What it does |
 |---|---|---|
-| **Email8:Gate** | Protocol Gateway | SMTP (ports 25/587/465), IMAP (143/993), POP3 (110/995), SIEVE (4190) - protocol termination, proxy to MTA/access |
-| **Email8:MTA** | Mail Transfer Agent | Inbound/outbound mail routing, DNS lookups, delivery, bounce handling |
-| **Email8:Store** | Message Storage | Email message storage, indexing, retrieval, search |
-| **Email8:Access** | IMAP/POP3 Access Service | IMAP/POP3 protocol handlers, mailbox management, message access control |
+| **[Email8:Gate](https://github.com/Email8-dev/email8-gate)** | Protocol Gateway | SMTP (ports 25/587/465), IMAP (143/993), POP3 (110/995), SIEVE (4190) - protocol termination, proxy to MTA/access |
+| **[Email8:MTA](https://github.com/Email8-dev/email8-mta)** | Mail Transfer Agent | Inbound/outbound mail routing, DNS lookups, delivery, bounce handling |
+| **[Email8:Store](https://github.com/Email8-dev/email8-store)** | Message Storage | Email message storage, indexing, retrieval, search |
+| **[Email8:Access](https://github.com/Email8-dev/email8-access)** | IMAP/POP3 Access Service | IMAP/POP3 protocol handlers, mailbox management, message access control |
 
 ## Flutter Apps
 
 | Repository | Description |
 |---|---|
-| `email8-webmail` | Web-based email client |
-| `email8-access` | API access layer for mobile/third-party clients |
+| [`email8-webmail`](https://github.com/Email8-dev/email8-webmail) | Web-based email client |
+| [`email8-access`](https://github.com/Email8-dev/email8-access) | API access layer for mobile/third-party clients |
 | `email8-admin` | Vertical admin console (SDUI) |
+
+## SDK & Tooling
+
+| Repository | Contents |
+|---|---|
+| [`email8-sdk`](https://github.com/Email8-dev/email8-sdk) | The `email8` facade crate: typed clients and wire contracts for every email8 service |
+| [`email8-site`](https://github.com/Email8-dev/email8-site) | The public website at [email8.dev](https://email8.dev) |
 
 ## Platform Dependencies
 
@@ -62,14 +69,14 @@ Email8 depends on these Sentin8 platform services for cross-cutting concerns:
 
 | Platform Service | What Email8 gets from it | Dependency direction |
 |---|---|---|
-| **Sentin8:Auth** | User identity, sign-in, automatic mailbox provisioning | email8 → Auth (user provisioning via `sentin8:auth:user:created`) |
-| **Sentin8:BFF** | Proxy, delegation gateway, client session custody | email8 ← BFF (user tokens proxied to services) |
-| **Sentin8:Bus** | Durable event transport, producer outbox relay, consumer DLQ, SSE push | email8 → Bus (produce + consume domain events) |
-| **Sentin8:Cron** | Recurring job scheduling (cleanup, retention policies) | email8 → Cron (schedule registration) |
-| **Sentin8:Func** | Tenant-authored executable hooks (mail filters, processing rules) | email8 ← Func (proxy-back handlers for hooks) |
-| **Sentin8:Storage** | Object/file storage (attachments, message bodies) | email8 → Storage (document PUT/GET) |
-| **Sentin8:Stat** | Business metrics aggregation and telemetry | email8 → Stat (event ingestion) |
-| **Sentin8:Sys** | Organization/environment lifecycle, service enablement | email8 → Sys (env-init events) |
+| **[Sentin8:Auth](https://github.com/Sentin8/sentin8-auth)** | User identity, sign-in, automatic mailbox provisioning | email8 → Auth (user provisioning via `sentin8:auth:user:created`) |
+| **[Sentin8:BFF](https://github.com/Sentin8/sentin8-bff)** | Proxy, delegation gateway, client session custody | email8 ← BFF (user tokens proxied to services) |
+| **[Sentin8:Bus](https://github.com/Sentin8/sentin8-bus)** | Durable event transport, producer outbox relay, consumer DLQ, SSE push | email8 → Bus (produce + consume domain events) |
+| **[Sentin8:Cron](https://github.com/Sentin8/sentin8-cron)** | Recurring job scheduling (cleanup, retention policies) | email8 → Cron (schedule registration) |
+| **[Sentin8:Func](https://github.com/Sentin8/sentin8-func)** | Tenant-authored executable hooks (mail filters, processing rules) | email8 ← Func (proxy-back handlers for hooks) |
+| **[Sentin8:Storage](https://github.com/Sentin8/sentin8-storage)** | Object/file storage (attachments, message bodies) | email8 → Storage (document PUT/GET) |
+| **[Sentin8:Stat](https://github.com/Sentin8/sentin8-stat)** | Business metrics aggregation and telemetry | email8 → Stat (event ingestion) |
+| **[Sentin8:Sys](https://github.com/Sentin8/sentin8-sys)** | Organization/environment lifecycle, service enablement | email8 → Sys (env-init events) |
 
 ## Key Invariants
 
